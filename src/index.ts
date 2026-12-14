@@ -1,45 +1,13 @@
-import express from "express";
+import { createApp } from "./app";
 
-const app = express();
+const port = Number(process.env.PORT || 3000);
 
-let ETH_BAL = 200;
-let USDC_BAL = 790000;
+const server = createApp().listen(port, () => {
+    console.log(`listening on port ${port}`);
+});
 
-//app.post("/add-liqudity", (req, res) => {
-//})
-
-app.post("/buy-asset", (req, res) => {
-    const product = ETH_BAL * USDC_BAL;
-    const quantity = req.body.quantity;
-    const updatedEthQuanity  = ETH_BAL - quantity;
-    const updatedUSDCbalance = ETH_BAL * USDC_BAL / updatedEthQuanity;
-    const paidAmount = updatedUSDCbalance - USDC_BAL;
-
-    ETH_BAL = updatedEthQuanity;
-    USDC_BAL = updatedUSDCbalance;
-
-    res.json({
-        message : `You paid ${paidAmount} USDC for ${quantity} ETH`
-    })
-})
-
-app.post("/sell-asset", (req, res) => {
-
-    const quantity = req.body.quantity;
-    const updatedEthQuanity  = ETH_BAL  + quantity;
-    const updatedUSDCbalance = ETH_BAL * USDC_BAL / updatedEthQuanity;
-    const gottenUSDC = USDC_BAL - updatedUSDCbalance ;
-
-    ETH_BAL = updatedEthQuanity;
-    USDC_BAL = updatedUSDCbalance;
-
-    res.json({
-        message : `You got ${gottenUSDC} USDC for ${quantity} ETH`
-    })
-
-})
-
-app.post("/quote", (req, res) => {
-})
-
-app.listen(3000);
+for (const signal of ["SIGINT", "SIGTERM"] as const) {
+    process.on(signal, () => {
+        server.close(() => process.exit(0));
+    });
+}
