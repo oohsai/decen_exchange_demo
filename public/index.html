@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dex: constant-product exchange demo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>dex</h1>
+    <p class="muted">A simulated ETH/USDC pool priced by <code>x * y = k</code>. No real funds. All visitors share one pool.</p>
+
+    <dl class="stats">
+      <div><dt>ETH reserve</dt><dd id="eth">–</dd></div>
+      <div><dt>USDC reserve</dt><dd id="usdc">–</dd></div>
+      <div><dt>Price (USDC per ETH)</dt><dd id="price">–</dd></div>
+    </dl>
+
+    <form id="trade">
+      <label for="action">Action</label>
+      <select id="action">
+        <option value="buy">Buy ETH</option>
+        <option value="sell">Sell ETH</option>
+        <option value="add">Add liquidity</option>
+      </select>
+      <label for="quantity">Amount (ETH)</label>
+      <input id="quantity" type="number" min="0.000001" step="0.000001" value="1" required>
+      <p id="preview" class="muted" aria-live="polite"></p>
+      <button>Submit</button>
+    </form>
+
+    <p id="result" role="status"></p>
+    <p class="muted"><a href="https://github.com/oohsai/decen_exchange_demo">Source and API docs</a></p>
+  </main>
+</body>
+</html>

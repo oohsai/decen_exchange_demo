@@ -1,9 +1,18 @@
 import express, { ErrorRequestHandler } from "express";
+import path from "node:path";
 import { Pool, PoolError } from "./pool";
 
 export function createApp(pool = new Pool()) {
     const app = express();
     app.disable("x-powered-by");
+    app.use((_req, res, next) => {
+        res.set({
+            "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'",
+            "X-Content-Type-Options": "nosniff",
+        });
+        next();
+    });
+    app.use(express.static(path.join(__dirname, "..", "public")));
     app.use(express.json({ limit: "1kb" }));
 
     app.get("/health", (_req, res) => {

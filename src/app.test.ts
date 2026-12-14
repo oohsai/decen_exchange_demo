@@ -70,6 +70,15 @@ test("invalid input returns 400 and does not move the pool", async (t) => {
     assert.deepEqual((await call("/pool")).body, { eth: 200, usdc: 790000 });
 });
 
+test("serves the web page", async (t) => {
+    const server = createApp().listen(0);
+    t.after(() => server.close());
+    await new Promise((resolve) => server.once("listening", resolve));
+    const res = await fetch(`http://127.0.0.1:${(server.address() as AddressInfo).port}/`);
+    assert.equal(res.status, 200);
+    assert.match(await res.text(), /<title>dex/);
+});
+
 test("unknown routes return 404", async (t) => {
     const call = await start(t);
     assert.equal((await call("/nope")).status, 404);
