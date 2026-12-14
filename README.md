@@ -1,6 +1,16 @@
 # dex
 
-A demo HTTP API for a constant-product (`x * y = k`) ETH/USDC pool. It starts with 200 ETH and 790000 USDC.
+[![ci](https://github.com/oohsai/decen_exchange_demo/actions/workflows/ci.yml/badge.svg)](https://github.com/oohsai/decen_exchange_demo/actions/workflows/ci.yml)
+
+A demo web page and HTTP API for a constant-product (`x * y = k`) ETH/USDC pool. It starts with 200 ETH and 790000 USDC.
+
+![The demo page](docs/screenshot.png)
+
+## How pricing works
+
+The product of the two reserves stays constant. A purchase removes ETH, so the pool must receive enough USDC to keep the product. Larger trades therefore get a worse price.
+
+Example: from 200 ETH and 790000 USDC, 1 ETH costs 3969.849247 USDC, not the spot price of 3950.
 
 ## Limits
 
@@ -17,7 +27,7 @@ Node.js 20 or later is necessary.
 ```sh
 npm ci
 npm run build
-npm start          # PORT defaults to 3000
+npm start          # open http://localhost:3000. PORT changes the port.
 npm test
 ```
 
@@ -46,3 +56,7 @@ Errors return `{ "error": "..." }` with a 4xx or 5xx status.
 ```sh
 curl -X POST localhost:3000/buy-asset -H 'content-type: application/json' -d '{"quantity": 1}'
 ```
+
+## License
+
+[ISC](LICENSE)
