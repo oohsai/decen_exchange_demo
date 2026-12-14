@@ -2,6 +2,18 @@
 
 This project uses [semantic versioning](https://semver.org).
 
+## 1.1.0 - 2026-12-14
+
+### Added
+
+- Web page for quotes, trades and liquidity.
+- Security headers.
+- License file and screenshot.
+
+### Changed
+
+- CI uses current GitHub Actions versions.
+
 ## 1.0.0 - 2026-12-14
 
 First tagged release.
